@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paverbot-robot"
+version = "0.1.0"
+description = "Software for PaverBot, an open-source robot that brushes moss out of paver joints"
+readme = { text = "Software for the PaverBot patio robot. See the project README.", content-type = "text/plain" }
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = ["numpy>=1.24", "opencv-python-headless>=4.7"]
+
+[project.optional-dependencies]
+robot = ["pyserial>=3.5"]
+dev = ["pytest"]
+
+[project.scripts]
+paverbot = "paverbot.cli:main"
+
+[tool.setuptools]
+packages = ["paverbot"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
